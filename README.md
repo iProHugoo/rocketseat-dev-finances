@@ -1,27 +1,90 @@
-# DevFinances
+# dev.finances$
 
-- Repositório da primeira edição da maratona Discover pela RocketSeat
+> Controle financeiro no navegador: cadastra e exclui transações e mostra entradas, saídas e saldo.
 
-<br>
+| | |
+|---|---|
+| **Origem** | Curso: Maratona Discover, da Rocketseat (1ª edição) |
+| **Situação** | Concluído (2022) |
+| **Tecnologias** | HTML · CSS · JavaScript · localStorage |
 
-## Resultado Final
+<img src="docs/print.png" alt="Tela com transações de exemplo" width="760">
 
-![img](https://i.imgur.com/L7hMYjC.png)
+*Tela com transações de exemplo.*
 
-<br>
+## Sobre o projeto
 
-## Tecnologias
+O dev.finances$ é um controle de finanças pessoais que cabe numa página. A pessoa cadastra o que entrou e o que saiu, e a tela mostra os totais na hora.
 
-- Este projeto foi desenvolvido utilizando as tecnologias Front-End: HTML, CSS E JavaScript
+Não tem servidor nem cadastro: as transações ficam guardadas no próprio navegador. Foi feito só com HTML, CSS e JavaScript, sem biblioteca, para firmar a base antes de partir para um framework.
 
-<br>
+## Funcionalidades
 
-### Primeira Aula - Conceitos (Conteúdo Técnico)
+- Cadastrar uma transação, com descrição, valor e data.
+- Excluir uma transação.
+- Ver os totais de entradas, de saídas e o saldo, recalculados a cada mudança.
+- Valores em reais e datas no formato brasileiro.
+- Aviso quando um campo fica vazio.
+- Os dados continuam lá ao fechar e abrir o navegador.
+- Layout que se adapta ao celular.
+
+## Como usar
+
+1. Clique em **Nova Transação**.
+2. Preencha a descrição, o valor e a data. **Valor negativo é saída**; positivo é entrada.
+3. Salve: a transação entra na tabela e os três cartões do alto se atualizam.
+
+## Como funciona
+
+O `scripts.js` é dividido em objetos, cada um com uma tarefa:
+
+| Objeto | O que faz |
+|---|---|
+| `Modal` | Abre e fecha a janela de cadastro |
+| `Storage` | Lê e grava as transações no `localStorage` |
+| `Transaction` | Adiciona, remove e soma |
+| `DOM` | Desenha a tabela e os cartões |
+| `Utils` | Formata valores e datas |
+| `Form` | Lê e confere o formulário |
+| `App` | Inicia e redesenha a tela a cada mudança |
+
+```mermaid
+flowchart LR
+    A[Form<br>confere] --> B[Transaction<br>adiciona]
+    B --> C[App<br>redesenha]
+    C --> D[DOM<br>tabela e totais]
+    C --> E[Storage<br>localStorage]
+```
+
+## Estrutura de pastas
+
+```
+index.html    a página
+style.css     aparência
+scripts.js    funcionamento
+assets/       logo e ícones
+docs/         imagem deste README
+```
+
+## Como rodar
+
+Baixe o projeto e abra o `index.html` no navegador. Não precisa instalar nada.
+
+## Limitações
+
+Os dados ficam só naquele navegador: limpar os dados do site apaga as transações, e elas não aparecem em outro aparelho.
+
+## O que vi no curso
+
+<details>
+<summary>Conteúdo por aula</summary>
+
+### Primeira Aula - Conceitos
 
 - Estrutura da aplicação com HTML
 - Estilização com CSS
 
-### Segunda Aula - Finalização de HTML e CSS (Conteúdo Técnico)
+### Segunda Aula - Finalização de HTML e CSS
 
 - Imagens
 - Acessibilidade
@@ -31,7 +94,7 @@
 - Modal
 - Uma pitadinha de JavaScript
 
-### Terceira Aula - JavaScript (Conteúdo Técnico)
+### Terceira Aula - JavaScript
 
 - Objetos
 - Tipos e estrutura de dados
@@ -41,3 +104,9 @@
 - Adicionar e remover transações
 - Calcular
 - Salvar no localStorage
+
+</details>
+
+## Autor
+
+Hugo Coelho · [GitHub](https://github.com/iProHugoo)
